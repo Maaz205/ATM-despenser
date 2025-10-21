@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #6dd5fa, #2980b9);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      margin: 0;
+    }
+
+    h1 {
+      background-color: rgba(0, 0, 0, 0.2);
+      padding: 15px 25px;
+      border-radius: 10px;
+    }
+
+    input {
+      width: 200px;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #2ecc71;
+    }
+
+    #result {
+      background-color: white;
+      color: #333;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 10px;
+      width: 280px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      text-align: left;
+      font-size: 18px;
+    }
+
+    b {
+      color: #27ae60;
+    }
+  </style>
+</head>
+<body>
+<h1>ATM Dispenser </h1>
+<input type="number" id="num">
+<button onclick="show()">CLICK</button>
+<div id="result"></div>
+    <script>
+function show() {
+  var atm = [5000, 1000, 500, 100, 50, 20, 10];
+  var amount = Number(document.getElementById("num").value);
+  var result = document.getElementById("result");
+  result.innerHTML = "";
+
+  if (amount <= 0 || amount % 10 !== 0) {
+    result.innerHTML = "Please enter a valid amount.";
+    return;
+  }
+
+  var notes = {}; 
+  var remaining = amount;
+
+  for (var i = 0; i < atm.length; i++) {
+    var note = atm[i];
+    if (remaining >= note) {
+      notes[note] = 1;
+      remaining -= note;
+    } else {
+      notes[note] = 0;
+    }
+  }
+  for (var i = 0; i < atm.length; i++) {
+    var note = atm[i];
+    var count = Math.floor(remaining / note);
+    notes[note] += count;
+    remaining -= count * note;
+  }
+  if (remaining !== 0) {
+    result.innerHTML = "Cannot dispense exact amount.";
+    return;
+  }
+
+  var total = 0;
+  for (var i = 0; i < atm.length; i++) {
+    result.innerHTML += atm[i] + " : " + notes[atm[i]] + "<br>";
+    total += notes[atm[i]];
+  }
+  result.innerHTML += "<b>Total notes: " + total + "</b>";
+}
+
+    </script>
+</body>
+</html>
